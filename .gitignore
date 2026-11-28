@@ -53,3 +53,10 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+# Generated ESP-IDF files
+/firmware/build/
+/firmware/sdkconfig
+/firmware/sdkconfig.old
+*.idea*
+*.vscode*
