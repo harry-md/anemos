@@ -60,3 +60,4 @@ dkms.conf
 /firmware/sdkconfig.old
 *.idea*
 *.vscode*
+/firmware/managed_components/
