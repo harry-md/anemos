@@ -1,6 +1,6 @@
-#include <stdio.h>
+#include "auto.h"
 
 void app_main(void)
 {
-    puts("Anemos firmware started");
+    smart_fan_auto_run();
 }
