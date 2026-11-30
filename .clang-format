@@ -43,10 +43,17 @@ AllowShortEnumsOnASingleLine: false
 
 # Initializer lists
 Cpp11BracedListStyle: Block
+BracedInitializerIndentWidth: 4
 
 # Function arguments and parameters
+AlignAfterOpenBracket: false
+BreakAfterOpenBracketFunction: true
+BreakBeforeCloseBracketFunction: true
+
 PackArguments:
-  BinPack: OnePerLine
+  BinPack: UseBreakAfter
+  BreakAfter: 3
+
 PackParameters:
   BinPack: OnePerLine
 
@@ -86,3 +93,4 @@ LineEnding: LF
 
 # Avoid automatic structural code changes
 InsertBraces: false
+...

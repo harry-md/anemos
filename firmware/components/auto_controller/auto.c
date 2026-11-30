@@ -76,7 +76,12 @@ void smart_fan_auto_run(void)
             float new_temp = 0.0f;
             float new_hum = 0.0f;
 
-            const esp_err_t err = dht_read_float_data(DHT_TYPE_DHT11, DHT_PIN, &new_hum, &new_temp);
+            const esp_err_t err = dht_read_float_data(
+                DHT_TYPE_DHT11,
+                DHT_PIN,
+                &new_hum,
+                &new_temp
+            );
 
             if (err == ESP_OK) {
                 temperature = new_temp;
@@ -97,16 +102,18 @@ void smart_fan_auto_run(void)
             ESP_ERROR_CHECK(gpio_set_level(LED_PIN, led_state));
 
             // 9. Log
-            ESP_LOGI(TAG,
-                     "Temp: %.1f C | Hum: %.1f %% | "
-                     "PIR Ready: %d | Sensor Valid: %d | "
-                     "Motion: %d | LED: %d",
-                     temperature,
-                     humidity,
-                     pir_ready,
-                     sensor_valid,
-                     motion_recent,
-                     led_state);
+            ESP_LOGI(
+                TAG,
+                "Temp: %.1f C | Hum: %.1f %% | "
+                "PIR Ready: %d | Sensor Valid: %d | "
+                "Motion: %d | LED: %d",
+                temperature,
+                humidity,
+                pir_ready,
+                sensor_valid,
+                motion_recent,
+                led_state
+            );
         }
 
         vTaskDelay(pdMS_TO_TICKS(100));
