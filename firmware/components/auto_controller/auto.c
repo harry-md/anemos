@@ -1,4 +1,3 @@
-
 #include "auto.h"
 
 #include <stdbool.h>
@@ -26,7 +25,7 @@ static const char *TAG = "SMART_FAN_AUTO";
 void smart_fan_auto_run(void)
 {
     // 1. Configure PIR as input
-    gpio_config_t pir_cfg = {
+    const gpio_config_t pir_cfg = {
         .pin_bit_mask = (1ULL << PIR_PIN),
         .mode = GPIO_MODE_INPUT,
         .pull_up_en = GPIO_PULLUP_DISABLE,
@@ -51,46 +50,39 @@ void smart_fan_auto_run(void)
     bool motion_recent = false;
     bool led_state = false;
 
-    int64_t start_time = esp_timer_get_time();
+    const int64_t start_time = esp_timer_get_time();
     int64_t last_dht_read = start_time;
     int64_t last_motion = -1;
 
     ESP_LOGI(TAG, "Auto Mode Started");
 
-    while (1)
-    {
-        int64_t now = esp_timer_get_time();
+    while (1) {
+        const int64_t now = esp_timer_get_time();
 
         // 4. Wait for PIR warm-up
-        bool pir_ready = (now - start_time >= PIR_WARMUP_US);
+        const bool pir_ready = (now - start_time >= PIR_WARMUP_US);
 
         // 5. Read PIR
-        if (pir_ready)
-        {
-            if (gpio_get_level(PIR_PIN) == 1)
-            {
+        if (pir_ready) {
+            if (gpio_get_level(PIR_PIN) == 1) {
                 last_motion = now;
             }
         }
 
         // 6. Read DHT11 every 2.5 seconds
-        if (now - last_dht_read >= DHT_INTERVAL_US)
-        {
+        if (now - last_dht_read >= DHT_INTERVAL_US) {
             last_dht_read = now;
 
             float new_temp = 0.0f;
             float new_hum = 0.0f;
 
-            esp_err_t err = dht_read_float_data(DHT_TYPE_DHT11, DHT_PIN, &new_hum, &new_temp);
+            const esp_err_t err = dht_read_float_data(DHT_TYPE_DHT11, DHT_PIN, &new_hum, &new_temp);
 
-            if (err == ESP_OK)
-            {
+            if (err == ESP_OK) {
                 temperature = new_temp;
                 humidity = new_hum;
                 sensor_valid = true;
-            }
-            else
-            {
+            } else {
                 sensor_valid = false;
 
                 ESP_LOGW(TAG, "DHT11 error: %s", esp_err_to_name(err));
@@ -106,10 +98,15 @@ void smart_fan_auto_run(void)
 
             // 9. Log
             ESP_LOGI(TAG,
-                "Temp: %.1f C | Hum: %.1f %% | "
-                "PIR Ready: %d | Sensor Valid: %d | "
-                "Motion: %d | LED: %d",
-                temperature, humidity, pir_ready, sensor_valid, motion_recent, led_state);
+                     "Temp: %.1f C | Hum: %.1f %% | "
+                     "PIR Ready: %d | Sensor Valid: %d | "
+                     "Motion: %d | LED: %d",
+                     temperature,
+                     humidity,
+                     pir_ready,
+                     sensor_valid,
+                     motion_recent,
+                     led_state);
         }
 
         vTaskDelay(pdMS_TO_TICKS(100));

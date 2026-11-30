@@ -2,6 +2,6 @@
 
 void app_main(void)
 {
-    smart_fan_auto_run();
     
+    smart_fan_auto_run();
 }
