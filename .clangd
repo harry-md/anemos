@@ -1,0 +1,10 @@
+If:
+  PathMatch: firmware/.*
+CompileFlags:
+  CompilationDatabase: firmware/build
+
+---
+If:
+  PathMatch: tests/.*
+CompileFlags:
+  CompilationDatabase: build/host-tests/artifacts

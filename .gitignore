@@ -61,3 +61,4 @@ dkms.conf
 *.idea*
 *.vscode*
 /firmware/managed_components/
+build/

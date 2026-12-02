@@ -1,5 +1,6 @@
 #ifndef ANEMOS_FAN_H
 #define ANEMOS_FAN_H
+#include <stdint.h>
 
 typedef enum {
     FAN_OFF = 0,

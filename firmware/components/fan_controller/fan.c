@@ -29,7 +29,7 @@ static uint32_t fan_level_to_duty(const fan_level_t level)
     if (level >= FAN_LEVEL_COUNT) {
         return 0;
     }
-    return fan_values[level];
+    return fan_values[level];  
 }
 
 void fan_pwm_apply(const fan_level_t level)
@@ -61,3 +61,4 @@ void fan_pwm_init(void)
     ESP_ERROR_CHECK(ledc_timer_config(&timer));
     ESP_ERROR_CHECK(ledc_channel_config(&channel));
 }
+
