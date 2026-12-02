@@ -1,0 +1,28 @@
+:project:
+  :build_root: build/host-tests
+  :use_mocks: true
+
+:plugins:
+  :enabled:
+    - compile_commands_json_db
+
+:paths:
+  :test:
+    - tests
+  :source:
+    - firmware/components/auto_controller
+    - firmware/components/fan_controller
+  :include:
+    - firmware/components/auto_controller
+    - firmware/components/fan_controller
+    - tests/support
+    - firmware/managed_components/esp-idf-lib__dht
+
+:cmock:
+  :mock_prefix: mock_
+  :plugins:
+    - :ignore_arg
+    - :return_thru_ptr
+
+:unity:
+  :use_param_tests: TRUE
