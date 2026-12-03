@@ -17,7 +17,7 @@ void test_temperature_read_returns_celsius_written_by_dht11(void)
 
     dht_read_float_data_ExpectAndReturn(
         DHT_TYPE_DHT11,
-        GPIO_NUM_13,
+        GPIO_NUM_27,
         NULL,
         NULL,
         ESP_OK
@@ -37,7 +37,7 @@ void test_temperature_read_returns_false_on_timeout(void)
 
     dht_read_float_data_ExpectAndReturn(
         DHT_TYPE_DHT11,
-        GPIO_NUM_13,
+        GPIO_NUM_27,
         NULL,
         NULL,
         ESP_ERR_TIMEOUT

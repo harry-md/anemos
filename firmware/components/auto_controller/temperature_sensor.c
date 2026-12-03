@@ -5,7 +5,7 @@
 #include "esp_err.h"
 #include "esp_log.h"
 
-#define DHT_PIN GPIO_NUM_13
+#define DHT_PIN GPIO_NUM_27
 
 static const char *TAG = "SMART_FAN_AUTO";
 
